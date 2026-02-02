@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Scheduler Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>High-Performance Task Scheduler</h1>
+            <div class="controls">
+                <button onclick="sendCommand('ADD_TASK 10')" class="btn">Add Normal Task</button>
+                <button onclick="sendCommand('ADD_TASK 80')" class="btn btn-high">Add High Prio Task</button>
+                <button onclick="sendCommand('ADD_DELAY')" class="btn btn-delay">Add Delayed Task</button>
+                <button onclick="sendCommand('ADD_FAIL')" class="btn btn-fail">Add Failing Task</button>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Worker Section -->
+            <section class="panel workers-panel">
+                <h2>Worker Threads</h2>
+                <div id="worker-grid" class="worker-grid">
+                    <!-- Workers will be generated here -->
+                </div>
+            </section>
+
+            <!-- Stats/Queue Section -->
+            <section class="panel stats-panel">
+                <h2>System Stats</h2>
+                <div class="stat-box">
+                    <h3>Pending Tasks</h3>
+                    <div id="queue-count" class="big-number">0</div>
+                </div>
+                <div class="stat-box">
+                    <h3>Active Workers</h3>
+                    <div id="active-workers" class="big-number">0</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Logs Section -->
+        <section class="panel logs-panel">
+            <h2>System Logs</h2>
+            <div id="log-container" class="log-container"></div>
+        </section>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>

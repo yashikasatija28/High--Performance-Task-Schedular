@@ -1,0 +1,114 @@
+:root {
+    --bg-color: #1a1a1a;
+    --panel-bg: #2d2d2d;
+    --text-color: #ffffff;
+    --accent: #3498db;
+    --success: #2ecc71;
+    --warning: #f1c40f;
+    --danger: #e74c3c;
+    --worker-idle: #2ecc71;
+    --worker-busy: #e67e22;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: var(--accent);
+    color: white;
+    transition: transform 0.1s;
+}
+
+.btn:active { transform: scale(0.95); }
+.btn-high { background-color: #9b59b6; }
+.btn-delay { background-color: var(--warning); color: #000; }
+.btn-fail { background-color: var(--danger); }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.panel {
+    background-color: var(--panel-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.worker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.worker-card {
+    background-color: #333;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border-top: 4px solid var(--worker-idle);
+    transition: all 0.3s ease;
+}
+
+.worker-card.busy {
+    border-color: var(--worker-busy);
+    background-color: #3d342b;
+}
+
+.worker-id { font-size: 1.2em; font-weight: bold; margin-bottom: 5px; }
+.worker-status { font-size: 0.9em; color: #aaa; margin-bottom: 10px; }
+.worker-task { font-size: 0.8em; color: var(--accent); }
+
+.stat-box {
+    margin-bottom: 20px;
+    text-align: center;
+}
+.big-number { font-size: 3em; font-weight: bold; color: var(--accent); }
+
+.log-container {
+    height: 300px;
+    overflow-y: auto;
+    background-color: #111;
+    padding: 10px;
+    font-family: monospace;
+    border-radius: 5px;
+    border: 1px solid #444;
+}
+
+.log-entry { margin: 2px 0; font-size: 0.9em; }
+.log-info { color: #aaa; }
+.log-event { color: var(--accent); }
+.log-warn { color: var(--warning); }
+.log-error { color: var(--danger); }
